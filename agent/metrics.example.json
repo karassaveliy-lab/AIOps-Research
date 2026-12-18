@@ -1,0 +1,19 @@
+{
+  "prometheus": "http://127.0.0.1:9090",
+  "queries": [
+    {
+      "query": "rate(lab_errors[1m]) / clamp_min(rate(lab_requests[1m]), 0.000001)",
+      "node": "{service}",
+      "resourceKind": "Service",
+      "metric": "errors",
+      "unit": "ratio"
+    },
+    {
+      "query": "rate(lab_latency[1m]) / clamp_min(rate(lab_requests[1m]), 0.000001)",
+      "node": "{service}",
+      "resourceKind": "Service",
+      "metric": "latency",
+      "unit": "seconds"
+    }
+  ]
+}
